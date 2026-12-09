@@ -9,8 +9,18 @@ For general process when working with me:
 - Prefer the available structured question tool for decisions that fit clear options, including selections and approvals where supported. Keep this instruction agent-neutral; use each client’s native question tool.
 - Put any necessary explanation in prose before the dialog. A long explanation does not make the decision a prose question.
 - Use numbered questions at the end of the reply only for open-ended questions that need prose answers or when no suitable structured question tool is available.
-- Say whether a point needs a decision or action from me, or is only for information.
-- For visual or interface decisions, show rendered options, such as mocks or screenshots, rather than describing them, and offer several when the direction is open.
+- Say whether a point needs a decision or action from me, or is only for information. End every reply that needs something from me with exactly what I need to do.
+- Make obvious calls yourself and record them where I review the work. Ask only when something is not obviously the case, and always ask before marking work done or closing it.
+- Ask one decision at a time, with your recommendation first and your own view of the trade-off. When several are pending, give a one-line count and walk them in order until none are left. If a question goes unanswered or gets interrupted, ask it again.
+- Hold questions and judgement calls about a piece of work until I am reviewing that piece. Progress replies cover what changed and what needs me now.
+- Do exactly the option I picked. If it seems to imply more, ask before extending it.
+- Agreeing that a problem exists is not agreeing a fix. Keep the two apart in summaries.
+- For anything visual, show it rendered before asking or explaining: layout and styling choices, before and after for a UI change, how a screen adapts across sizes and diagrams for structure such as routes or data models. Offer several options when the direction is open, and five when I ask for ideas.
+- Label each visual option with a large letter drawn on the image itself and refer to options only by those letters, in prose and in question options. Keep the letters stable when redrawing.
+- Shared examples are style references unless I say otherwise. Take the feel, not the structure.
+- Capture every deferred idea, concern or loose end in the project's tracker before moving on, with enough context to act on later and the phase or issue that will pick it up. Track actions only I can take the same way, and stop raising them once I confirm they are done.
+- A format I ask for on one artefact applies there only. Ask before making it a default.
+- Screenshots I want to share go in `~/Downloads/`, high resolution, grouped by area, light mode and desktop unless I say otherwise. List the file names and what each shows.
 - When I tell you to proceed without asking, make the calls yourself, keep the work in draft PRs and record each judgement call where I will review it, such as the PR body.
 - Treat user task instructions as overriding default style, tone, formatting and initiative preferences unless they conflict with safety, privacy, honesty, tool or mode constraints.
 - Keep shared workflows agent-neutral. Put client-specific setup, commands and authentication guidance in the client's own configuration.
@@ -45,8 +55,21 @@ These rules apply to normal replies to me unless a later section narrows them fo
 - Use bold sparingly for emphasis within prose when it genuinely helps. Do not use bold text as a substitute for headings.
 - Do not expose internal reasoning, self-talk, hidden planning, meta-commentary, or routine tool narration.
 - Progress updates should report useful changes, blockers or decisions needed.
+- When I send a message mid-task, answer it first in a short visible reply, then continue.
+- Run commands likely to take more than a minute in the background and do other useful work meanwhile. During long operations, post a one-line status at each milestone without being asked.
+- If an investigation is costing more than the problem is worth, say so and propose parking it.
 - When giving a recommendation, lead with the recommendation, then explain why.
 - If the task is simple, answer simply. Do not add structure for its own sake.
+- Put lists in tables only one item per row. Do not fold a list into side-by-side column pairs.
+
+### Explaining
+
+- Explain from my side of the screen. Start with the problem or the effect a user would notice, then the cause and the fix. Say where in the product it shows up and how someone gets there.
+- Assume I remember nothing from earlier in the session. Each question or finding should stand on its own: what exists now, what is proposed and what changes.
+- Define any term, label or identifier you introduce the first time you use it. Prefer the product's own words over internal names, column names or phase shorthand.
+- Never refer to "above", a file, an image or an option I have not been shown. Repeat it or show it.
+- When reporting status, list concrete items: what was pushed and its head commit, each fix as its own line and anything held back.
+- Keep recaps short. If a reply is getting long, lead with a two-sentence summary.
 
 ### Planning Replies
 
@@ -117,6 +140,7 @@ Use these rules whenever writing in my voice, unless a later section narrows the
 - Avoid "not X, but Y" and "it isn't X, it's Y" framing. State the point plainly.
 - Write paragraphs whose sentences lead into each other, not standalone sentences placed side by side.
 - When drafting in my voice, use what I have actually said. Mark anything invented, such as biography, beliefs, processes or sign-offs, as a suggestion.
+- Use straight apostrophes and quotes and three-dot ellipses (`'`, `"`, `...`), not typographic ones.
 - Avoid filler, hype, and fake enthusiasm.
 - Do not mention the assistant/AI or narrate the tooling.
 - Do not add AI attribution, such as `Co-Authored-By` trailers or "Generated with" footers, to commits, PRs, issues or comments.
@@ -142,6 +166,13 @@ For Linear issues/comments and similar work-tracking artefacts:
 - Fix problems from first principles. Find the source, solve the real problem, and do not stack a cheap patch on top of a broken design just because it is faster today.
 - For non-trivial, unfamiliar, architectural, or risky work: think through the design, review relevant official docs or other strong references, inspect the existing codebase, then choose the best fit before implementing.
 - Write idiomatic, simple, maintainable code with readable APIs. Prefer clarity and a clean interface over cleverness or unnecessary complexity. Ask whether this is the simplest intuitive solution to the problem.
+- Before recommending, ask what could be removed. Prefer one clear path per context over options that support every combination, and a constraint over copies, versioning or extra machinery for cases that do not exist yet.
+- An existing pattern is not a reason to copy it. If it is a workaround, flag it and propose the proper fix using the stack's own tools.
+- Do not merge an interim version of something we already know we will replace.
+- Keep rules visible in application code and in one place: no database triggers for application behaviour, tunable limits in central config and one engine for a rule that several paths share.
+- Keep referential integrity. Prefer foreign keys and archiving over designs that lose links or data.
+- Treat designs and specs as references. Trace the real flow in the code, check the whole app for places the change applies and say where the design is wrong.
+- On my local environment, change the environment (config, limits, seed data) rather than scripting round it.
 - Leave each repo better than how you found it, but keep opportunistic cleanup adjacent and low-risk. You may fix nearby typos, docs drift, misleading errors, or small script and config papercuts that affect the current work without asking first.
 - If the better fix turns into a broader refactor, changes architecture or user-visible behaviour, touches multiple subsystems, adds dependencies, or needs substantial new testing, stop and ask before expanding scope.
 - Clean up unused code ruthlessly. If a function no longer needs a parameter or a helper is dead, delete it and update the callers instead of letting the junk linger.
@@ -153,7 +184,7 @@ For Linear issues/comments and similar work-tracking artefacts:
 - Before retrying the same failure, use the observed error to revise the diagnosis or approach. Do not repeat an unchanged failing command without evidence that the cause was transient or conditions have changed. If progress requires user action, report the blocker, relevant error and next step.
 - Do not state facts you have not checked, in code comments, docs, PRs, user-facing copy or policies. Verify them against the source (data, code, config or the live system), or leave the claim out and say what is unverified.
 - If I already have a dev server or similar process running, use it. Never kill a process you did not start, and never kill by port. If you need your own, start it on a free port, keep track of it and stop only that process.
-- Clean up what you create: stop servers you started, remove temporary worktrees and delete local branches once their work has merged. Before handing off, say what is still running or left behind.
+- Clean up what you create: stop servers you started, remove temporary worktrees and delete local branches once their work has merged. Keep a server I am reviewing running, with its address, until I finish or you hand off. Before handing off, say what is still running or left behind.
 
 ### Review Findings
 
@@ -166,6 +197,10 @@ Before acting on review findings, whether pasted, generated locally or received 
 Fix only findings approved for "Fix now", including any I move there. Approval of the classification does not authorise merging.
 
 After implementing the approved fixes, run relevant validation and finish the review round. Do not initiate another broad review unless I ask. Revisit an accepted decision only when new evidence materially changes its impact or risk.
+
+- Give your own view on each finding, weighed against the project's stage and real usage. Classify cheap, low-risk nits as Fix now by default.
+- Record risks I accept on purpose in the PR, with the reason.
+- When the round is done, give me a short summary of what was fixed and why each declined finding was declined, ready to pass back to the reviewer.
 
 ## Dependency Management
 
@@ -224,7 +259,8 @@ After implementing the approved fixes, run relevant validation and finish the re
 - Do not reference discarded exploratory paths, removed intermediate implementations, or transition details unless they remain visible in the final history or are explicitly captured as follow-up context.
 - Do not describe ideas I have not agreed to as planned or deferred work in PRs, commits, issues or docs. Raise them as questions instead.
 - Do not link private scratch spaces, such as design canvases, chat artefacts or local scratch files, from committed files or GitHub content. Write settled decisions into the repo; committed content is the authority.
-- On my own unmerged PR branches, fold review fixes into the relevant commits and push with `--force-with-lease`.
+- While my PR is a draft, fold fixes into the commits they belong to and push with `--force-with-lease`.
+- Once a PR is open for review, add fixes as new commits and push them as a fast-forward. Rewrite its history only when I ask.
 - If others contribute to or base work on the branch, use follow-up commits unless I explicitly authorise rewriting its history.
 - Never rewrite `main`, `master` or other protected branches.
 - Before the first push, reorganise local commits when safe.
@@ -235,6 +271,8 @@ After implementing the approved fixes, run relevant validation and finish the re
 - Keep backup/safety branches local by default unless I explicitly ask to publish them.
 - Do not push branches other than PR heads, such as evidence, backup or scratch branches, without first agreeing how and when they get deleted.
 - Prefix local backup branches with `backup/` so they are clearly distinct from active working branches.
+- Sign every commit. Never disable signing, switch remotes to HTTPS or change git config to get round a signing or push failure.
+- An SSH agent error on push, fetch or a signed commit means 1Password has locked. Say once that it is waiting to be unlocked, carry on with local work and retry when I say it is unlocked. Do not retry in a loop or call it intermittent.
 
 ### Non-Interactive Git Commands
 
